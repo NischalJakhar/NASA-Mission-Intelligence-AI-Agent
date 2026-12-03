@@ -1,10 +1,29 @@
-# NASA RAG Chat Project - Student Learning Version
+# Welcome to the NASA RAG Chat AI Agent
 
-A hands-on learning project for building a Retrieval-Augmented Generation (RAG) system with real-time evaluation capabilities. This project teaches students to create a complete RAG pipeline from document processing to interactive chat interface.
+It is a Retrieval-Augmented Generation (RAG) system with real-time evaluation capabilities. 
+
+## 💬 Example Questions
+
+**Question:** What happened when Apollo 11 landed on the Moon?
+
+**Answer by Agent:**
+When Apollo 11 landed on the Moon, the mission accomplished the primary objective of the Apollo Program: to land two men on the lunar surface and return them safely to Earth. Astronauts Neil A. Armstrong and Edwin E. Aldrin, Jr. landed on the Moon, while Michael Collins remained in orbit in the Command Module. During this first lunar landing, the crew deployed three basic experiment packages, collected lunar material samples, and took surface photographs. The mission marked the fulfillment of the national goal to land men on the Moon and return them safely before the end of the decade (Source 1, Source 2, Source 3).
+
+---
+
+**Question:** What went wrong? *(Mission focus: Apollo 13)*
+
+**Answer by Agent:**
+The Apollo 13 mission encountered a critical failure when the crew first reported an undervoltage alarm on the command module's main bus. This was the initial indication that something was wrong. Subsequently, the pressure rapidly dropped in the service module's liquid oxygen tank number 2, and fuel cells 1 and 3 failed shortly thereafter. Due to these failures, the mission team decided to abort the lunar landing and instead continue with a lunar fly-by deep space abort mission (Source 1).
+
+In summary, the primary problem was the failure of the service module's oxygen tank number 2 and the subsequent failure of fuel cells, leading to loss of power and the need to abort the lunar landing (Sources 1, 3).
+
+<img width="575" height="318" alt="image" src="https://github.com/user-attachments/assets/e1dfa4c2-6242-438f-bd4c-abc5b1998f70" />
+
+
 
 ## 🎯 Learning Objectives
 
-By completing this project, students will learn to:
 - Build document embedding pipelines with ChromaDB and OpenAI
 - Implement RAG retrieval systems with semantic search
 - Create LLM client integrations with conversation management
@@ -16,11 +35,11 @@ By completing this project, students will learn to:
 
 ```
 /
-├── chat.py                 # Main Streamlit chat application (TODO-based)
-├── embedding_pipeline.py   # ChromaDB embedding pipeline (TODO-based)
-├── llm_client.py           # OpenAI LLM client wrapper (TODO-based)
-├── rag_client.py           # RAG system client (TODO-based)
-├── ragas_evaluator.py      # RAGAS evaluation metrics (TODO-based)
+├── chat.py                 # Main Streamlit chat application
+├── embedding_pipeline.py   # ChromaDB embedding pipeline
+├── llm_client.py           # OpenAI LLM client wrapper 
+├── rag_client.py           # RAG system client
+├── ragas_evaluator.py      # RAGAS evaluation metrics
 ├── requirements.txt        # Python dependencies
 └── README.md              # This file
 ```
@@ -33,21 +52,6 @@ By completing this project, students will learn to:
 - Basic understanding of Python, APIs, and vector databases
 - Familiarity with machine learning concepts
 
-### Installation
-
-1. **Open the project folder.** The Udacity workspace opens here automatically.
-   *(If you cloned the GitHub repo instead, `cd Project-NASA-Mission-Intelligence-Starter` first.)*
-
-
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Set up your OpenAI API key**:
-   ```bash
-   export OPENAI_API_KEY="your-api-key-here"
-   ```
 
 ### RAGAS 0.4.3 — VertexAI Import Compatibility Fix
 
@@ -67,7 +71,7 @@ ImportError: cannot import name 'ChatVertexAI'
 
 #### Fix
 
-Update the imports in RAGAS's `llms/base.py`. In the terminal you will use for the next steps, store its path (on the Udacity workspace it is under `/opt/venv/lib/python3.x/site-packages/ragas/`, and the Python version differs between workspaces):
+Update the imports in RAGAS's `llms/base.py`. In the terminal you will use for the next steps, store its path
 
 ```bash
 RAGAS_BASE=$(python -c "import importlib.util, os; print(os.path.join(os.path.dirname(importlib.util.find_spec('ragas').origin), 'llms', 'base.py'))")
@@ -258,7 +262,7 @@ data_text/
 - Audio transcriptions
 - Flight plans and procedures
 
-## 🧪 Testing Your Implementation
+## Testing Implementation
 
 ### **Component Testing**
 
@@ -407,11 +411,7 @@ When submitting your completed project:
 2. Test the complete workflow end-to-end
 3. Include a brief report on challenges faced and solutions found
 4. Document any additional features or improvements you added
-5. Provide sample queries and expected responses
-
----
-
-**Good luck with your RAG system implementation!** This project will give you hands-on experience with modern AI application development, from data processing to user interface design. Take your time with each component and don't hesitate to experiment with different approaches and parameters.
+5. Provide sample queries and expected response
 
 ---
 
