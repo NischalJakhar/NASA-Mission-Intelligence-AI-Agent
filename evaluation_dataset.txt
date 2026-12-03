@@ -1,0 +1,156 @@
+# NASA Mission Intelligence - Evaluation Dataset
+#
+# Sample questions used to test the RAG system, with the answers we expect.
+# Used by batch_evaluate.py:   python batch_evaluate.py --dataset evaluation_dataset.txt
+#
+# Format: records are separated by a line containing only "---".
+# Each field is "NAME: value". A line that starts with spaces continues the
+# previous field (used for multi-line transcript excerpts).
+#
+#   ID                 unique id
+#   CATEGORY           overview | emergency | disaster_analysis | crew | technical | timeline
+#   MISSION            apollo_11 | apollo_13 | challenger (used for the optional mission filter)
+#   QUESTION           what the user asks
+#   EXPECTED           the answer we expect (reference for BLEU / ROUGE)
+#   REFERENCE_CONTEXT  verbatim excerpt from data_text/ that contains the answer
+#                      (reference for context precision)
+#   SOURCE             file the excerpt comes from
+#
+# Expected answers are written only from what the transcripts say.
+---
+ID: Q1
+CATEGORY: overview
+MISSION: apollo_11
+QUESTION: What happened when Apollo 11's lunar module touched down on the Moon?
+EXPECTED: After the lunar module Eagle touched down, Commander Neil Armstrong reported "Houston, Tranquility Base here. The Eagle has landed." at a mission elapsed time of about 04 06 46 (4 days, 6 hours, 46 minutes). The CAPCOM replied "Roger, Tranquility. We copy you on the ground," adding that the people in Mission Control had been "about to turn blue" and were "breathing again."
+REFERENCE_CONTEXT: 04 06 45 59
+  CDR (TRANQ)
+  Houston, Tranquility Base here.
+  04 06 46 04
+  CDR (TRANQ)
+  THE EAGLE HAS LANDED.
+  04 06 46 06
+  CC
+  Roger, Tranquility. We copy you on the ground. You got a bunch of
+  guys about to turn blue. We're breathing again. Thanks a lot.
+SOURCE: apollo11/a11transcript_tec_textract_full_text.txt
+---
+ID: Q2
+CATEGORY: technical
+MISSION: apollo_11
+QUESTION: What was the 1202 program alarm during Apollo 11's descent and how did Mission Control respond?
+EXPECTED: During the powered descent of the lunar module Eagle, at about 04 06 38 mission elapsed time, the crew reported a "PROGRAM ALARM" and identified it as a 1202, then asked Houston for a reading on it. Mission Control answered that they were GO on that alarm, and the descent continued (throttle down followed). The transcript does not explain the cause; it is generally known that it signalled the guidance computer was overloaded, but that is background knowledge rather than something stated in the transcript.
+REFERENCE_CONTEXT: CDR (EAGLE)
+  PROGRAM ALARM.
+  04 06 38 28
+  CC
+  It's looking good to us. Over.
+  04 06 38 30
+  CDR (EAGLE)
+  It's a 1202.
+  04 06 38 32
+  LMP (EAGLE)
+  1202.
+  04 06 38 48
+  CDR (EAGLE)
+  Give us a reading on the 1202 PROGRAM ALARM.
+  04 06 38 53
+  CC
+  Roger. We got - We're GO on that alarm
+SOURCE: apollo11/a11transcript_tec_textract_full_text.txt
+---
+ID: Q3
+CATEGORY: emergency
+MISSION: apollo_13
+QUESTION: What problem did Apollo 13 report to Houston, and what were the first symptoms?
+EXPECTED: At about 02 07 55 mission elapsed time the crew (speaker labelled CDR in the technical transcript) said "I believe we've had a problem here" and then "Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT." The Lunar Module Pilot added that the crew had heard "a pretty large bang" associated with the caution and warning alarm. Houston acknowledged the Main B undervolt and asked the crew to stand by while they looked at it.
+REFERENCE_CONTEXT: 02 07 55 20
+  CDR
+  I believe we've had a problem here.
+  02 07 55 28
+  CC
+  This is Houston. Say again, please.
+  02 07 55 35
+  CDR
+  Houston, we've had a problem. We've had a
+  MAIN B BUS UNDERVOLT.
+  02 07 55 42
+  CC
+  Roger. MAIN B UNDERVOLT.
+  02 07 55 58
+  CC
+  Okay, stand by, 13. We're looking at it.
+  02 07 56 10
+  LMP
+  Okay. Right now, Houston, the voltage is - is
+  looking good. And we had a pretty large bang
+  associated with the CAUTION AND WARNING there.
+SOURCE: apollo13/AS13_TEC_textract_full_text.txt
+---
+ID: Q4
+CATEGORY: technical
+MISSION: apollo_13
+QUESTION: How did Mission Control plan to keep the Apollo 13 lunar module's air breathable as carbon dioxide built up?
+EXPECTED: Houston told the crew of the lunar module Aquarius that they were working up a procedure to use the command module's lithium hydroxide (LiOH) canisters, connected to the outlet hoses in the LM, so the crew could keep scrubbing the LM atmosphere as the mission went on. It required modifying a LiOH canister so the hose could be attached, and Houston would send the procedure up later.
+REFERENCE_CONTEXT: Aquarius, Houston.
+  03 08 20 23
+  CDR
+  Go ahead, Houston.
+  03 08 20 25
+  CC
+  Okay. Just some info. We're working up a proce-
+  dure for you to use to - to use command module
+  LiOH canisters to connect to your hoses - the
+  outlet hoses in the LM so that, as time passes
+  in the mission, you car continue scrubbing the
+  LM atmosphere. And this whole thing requires
+  modifying a kit SO that you can attach the hose
+  modifying a LiOH canister, so you can attach 'he
+  hose to it.
+SOURCE: apollo13/AS13_TEC_textract_full_text.txt
+---
+ID: Q5
+CATEGORY: emergency
+MISSION: apollo_13
+QUESTION: What role did the lunar module play in getting the Apollo 13 crew home?
+EXPECTED: The Public Affairs Officer explained that, with the crew moving across to the lunar module through the open tunnel, the lunar module would serve as a sort of "lifeboat" for the crew. The plan was to return to a free-return trajectory and, near the Moon at pericynthion, use the lunar module's descent propulsion system for the transearth injection burn at about 79 hours.
+REFERENCE_CONTEXT: In this scheme of going across to the
+  lunar module, still connected with the open tunnel, the lunar
+  module would serve as a sort of lifeboat for the crew of Apollo 13.
+  Sometime later in the mission it is expected that they would
+  return to the prereturn trajectory, which they left yesterday
+  in the midcourse burn number 2. At the pericynthion near the
+  moon they would use the descent propulsion system of the lunar
+  module for transearth injection burn at about 79 hours,
+SOURCE: apollo13/AS13_PAO_textract_full_text.txt
+---
+ID: Q6
+CATEGORY: crew
+MISSION: challenger
+QUESTION: Who were the crew members of the Challenger STS-51L mission?
+EXPECTED: The launch commentary lists Commander Francis "Dick" Scobee, Pilot Michael Smith, Mission Specialists Judith Resnik, Ellison Onizuka and Ronald McNair, Payload Specialist Greg Jarvis, and teacher and spaceflight participant Christa McAuliffe (the audio transcript spells some names phonetically, e.g. "Scobie", "Resnick", "Krista").
+REFERENCE_CONTEXT: [28:51] spk_0: Landing will be scheduled for Sunday February 2nd at Kennedy Space Center at 10:11 a.m. Eastern The 51 hour crew members are commander Francis Dick Scobie pilot Michael Smith Mission specialist Judy Resnick Ellison Onizuka Ronald McNair and payload specialist Greg Jarvis along with teacher and space participant Krista McAuliffe
+SOURCE: challenger/107-AAG_STS-51L_Mission_Audio_transcript.txt
+---
+ID: Q7
+CATEGORY: disaster_analysis
+MISSION: challenger
+QUESTION: What did the Challenger launch commentary report in the moments after "go with throttle up"?
+EXPECTED: The commentator reported the engines throttling up to 104% and "Challenger, go with throttle up," then at about 1 minute 15 seconds gave velocity 2,900 ft per second and altitude 9 nautical miles. Moments later he said flight controllers were looking very carefully at the situation, then "Obviously a major malfunction," "We have no downlink," and relayed a report from the flight dynamics officer that the vehicle had exploded. The flight director confirmed, recovery forces were being checked with, and contingency procedures were put into effect.
+REFERENCE_CONTEXT: [146:26] spk_5: Engines throttling up 3 engines now at 104% Challenger go with throttle
+  [146:30] spk_3: up
+  [146:36] spk_5: 1 minute 15 seconds Velocity 2900 ft per second Altitude 9 nautical miles downrange distance 7 nautical miles
+  [146:44] spk_5: Flight controllers here looking very carefully at the situation
+  [146:49] spk_5: Obviously a major malfunction
+  [146:53] spk_5: We have no down link
+  [146:56] spk_5: We have a report from the flight dynamics officer that the vehicle has exploded
+SOURCE: challenger/108-AAG_STS-51L_Mission_Audio_transcript.txt
+---
+ID: Q8
+CATEGORY: timeline
+MISSION: challenger
+QUESTION: What was the launch window for Challenger mission 51-L, and what milestone flights did it represent?
+EXPECTED: Launch control, holding at T minus 3 hours, said the nominal launch window opened at 9:37 a.m. Eastern and closed at 12:37 p.m. Eastern. Mission 51-L was to be the 10th flight of the orbiter Challenger and the 25th launch of the Space Transportation System, carrying America's first private citizen to fly aboard the shuttle under NASA's spaceflight participant program.
+REFERENCE_CONTEXT: [28:09] spk_0: Good morning This is shuttle launch control at T minus 3 hours and holding We're about 4.5 hours away from the opening of today's launch window for Mission 51L with America's first private citizen to fly aboard the shuttle in NASA's spaceflight participation program This will be the 10th flight for the Orbiter Challenger and the 25th launch for the Space transportation system
+  [28:33] spk_0: The nominal launch window opens at 9:37 a.m. Eastern and closes at 12:37 p.m. Eastern
+SOURCE: challenger/107-AAG_STS-51L_Mission_Audio_transcript.txt

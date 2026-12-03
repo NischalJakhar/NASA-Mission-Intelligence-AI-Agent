@@ -1,0 +1,254 @@
+{
+  "run": {
+    "timestamp": "20261201_170718",
+    "dataset": "evaluation_dataset.txt",
+    "model": "gpt-4.1-mini",
+    "n_results": 3,
+    "mission_filter": true,
+    "collection": "nasa_space_missions_text"
+  },
+  "aggregate": {
+    "bleu_score": {
+      "n": 8,
+      "mean": 0.1147,
+      "median": 0.1091,
+      "min": 0.0336,
+      "max": 0.2237,
+      "std": 0.073
+    },
+    "context_precision": {
+      "n": 8,
+      "mean": 0.0417,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.3333,
+      "std": 0.1178
+    },
+    "faithfulness": {
+      "n": 8,
+      "mean": 0.8196,
+      "median": 0.8167,
+      "min": 0.5714,
+      "max": 1.0,
+      "std": 0.1405
+    },
+    "response_relevancy": {
+      "n": 8,
+      "mean": 0.7977,
+      "median": 0.9042,
+      "min": 0.0,
+      "max": 1.0,
+      "std": 0.3292
+    },
+    "rouge_score": {
+      "n": 8,
+      "mean": 0.2295,
+      "median": 0.1915,
+      "min": 0.1171,
+      "max": 0.4903,
+      "std": 0.1254
+    }
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "category": "overview",
+      "mission": "apollo_11",
+      "question": "What happened when Apollo 11's lunar module touched down on the Moon?",
+      "expected": "After the lunar module Eagle touched down, Commander Neil Armstrong reported \"Houston, Tranquility Base here. The Eagle has landed.\" at a mission elapsed time of about 04 06 46 (4 days, 6 hours, 46 minutes). The CAPCOM replied \"Roger, Tranquility. We copy you on the ground,\" adding that the people in Mission Control had been \"about to turn blue\" and were \"breathing again.\"",
+      "answer": "When Apollo 11's lunar module touched down on the Moon, the landing gear made contact almost simultaneously, which caused the spacecraft to experience a roll-left and pitch-up motion. Additionally, there was a left-directed lateral velocity that resulted in a slight yaw-right transient at the point of touchdown. These conditions were determined from attitude rates and accelerometer data integration and were further verified qualitatively by the positions of the lunar surface sensing probes and the buildup of lunar surface material around the footpads of the lunar module (Source 2: Apollo 11).",
+      "retrieved_sources": [
+        "apollo_11/NASA_NTRS_Archive_19710015566_textract_full_text#20",
+        "apollo_11/NASA_NTRS_Archive_19710015566_textract_full_text#330",
+        "apollo_11/NASA_NTRS_Archive_19710015566_textract_full_text#1167"
+      ],
+      "retrieved_missions": [
+        "apollo_11"
+      ],
+      "scores": {
+        "response_relevancy": 0.9137,
+        "faithfulness": 1.0,
+        "bleu_score": 0.0511,
+        "rouge_score": 0.1392,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 46.1
+    },
+    {
+      "id": "Q2",
+      "category": "technical",
+      "mission": "apollo_11",
+      "question": "What was the 1202 program alarm during Apollo 11's descent and how did Mission Control respond?",
+      "expected": "During the powered descent of the lunar module Eagle, at about 04 06 38 mission elapsed time, the crew reported a \"PROGRAM ALARM\" and identified it as a 1202, then asked Houston for a reading on it. Mission Control answered that they were GO on that alarm, and the descent continued (throttle down followed). The transcript does not explain the cause; it is generally known that it signalled the guidance computer was overloaded, but that is background knowledge rather than something stated in the transcript.",
+      "answer": "The 1202 program alarm during Apollo 11's descent was a computer alarm that occurred as the Lunar Module (Eagle) was approaching the lunar surface. The alarm indicated that the onboard guidance computer was overloaded with tasks, but it was still functioning and able to continue the descent.\n\nFrom the transcripts, the crew asked for a reading on the 1202 program alarm, and the Lunar Module Pilot noted that the alarm appeared when the altitude was about 16,680 feet and that the descent was proceeding well (\"coming down beautifully\") (Source 2). The Command Module Pilot confirmed that the descent looked good despite the alarm.\n\nMission Control, through the Capsule Communicator (CAPCOM), acknowledged the alarm and reassured the crew that they were monitoring the situation closely (\"Roger. We got - we're go on that alarm\" and \"We'll monitor your Delta-H\") (Source 3). The Public Affairs Officer also reported that the mission was still GO, indicating no abort or major concern was issued at that time (Source 3).\n\nIn summary, the 1202 program alarm was a computer overload warning during the lunar descent, but Mission Control assessed that the guidance computer was still operating correctly and advised the crew to continue the descent. This response was critical in allowing Apollo 11 to proceed with the historic lunar landing (Sources 2 and 3).",
+      "retrieved_sources": [
+        "apollo_11/a11transcript_pao_textract_full_text#1632",
+        "apollo_11/a11transscript_cm_textract_full_text#580",
+        "apollo_11/a11transcript_pao_textract_full_text#1659"
+      ],
+      "retrieved_missions": [
+        "apollo_11"
+      ],
+      "scores": {
+        "response_relevancy": 0.9912,
+        "faithfulness": 0.85,
+        "bleu_score": 0.0478,
+        "rouge_score": 0.2208,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 27.4
+    },
+    {
+      "id": "Q3",
+      "category": "emergency",
+      "mission": "apollo_13",
+      "question": "What problem did Apollo 13 report to Houston, and what were the first symptoms?",
+      "expected": "At about 02 07 55 mission elapsed time the crew (speaker labelled CDR in the technical transcript) said \"I believe we've had a problem here\" and then \"Houston, we've had a problem. We've had a MAIN B BUS UNDERVOLT.\" The Lunar Module Pilot added that the crew had heard \"a pretty large bang\" associated with the caution and warning alarm. Houston acknowledged the Main B undervolt and asked the crew to stand by while they looked at it.",
+      "answer": "The provided context from the Apollo 13 mission archives does not explicitly describe the initial problem reported to Houston or the first symptoms experienced by the crew. The excerpts mainly cover routine status updates such as altitude, velocity, suit pressure, and discussions about maneuvers like waste water dumps and fuel cell purges. There is also mention of changing a lithium hydroxide canister and trajectory observations, but no direct reference to the critical problem or symptoms of the Apollo 13 incident (such as the oxygen tank explosion or loss of power).\n\nTherefore, based on the given context, there is insufficient information to specify what problem Apollo 13 reported to Houston or what the first symptoms were (Sources 1, 2, 3).\n\nIf you would like, I can provide a general summary of the Apollo 13 problem from historical knowledge outside the provided context.",
+      "retrieved_sources": [
+        "apollo_13/AS13_PAO_textract_full_text#827",
+        "apollo_13/AS13_PAO_textract_full_text#822",
+        "apollo_13/AS13_PAO_textract_full_text#654"
+      ],
+      "retrieved_missions": [
+        "apollo_13"
+      ],
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 0.7692,
+        "bleu_score": 0.0336,
+        "rouge_score": 0.1171,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 21.8
+    },
+    {
+      "id": "Q4",
+      "category": "technical",
+      "mission": "apollo_13",
+      "question": "How did Mission Control plan to keep the Apollo 13 lunar module's air breathable as carbon dioxide built up?",
+      "expected": "Houston told the crew of the lunar module Aquarius that they were working up a procedure to use the command module's lithium hydroxide (LiOH) canisters, connected to the outlet hoses in the LM, so the crew could keep scrubbing the LM atmosphere as the mission went on. It required modifying a LiOH canister so the hose could be attached, and Houston would send the procedure up later.",
+      "answer": "Mission Control addressed the buildup of carbon dioxide in the Apollo 13 lunar module cabin by utilizing a combination of the command module's lithium hydroxide scrubber canisters and a homemade device rigged by the crew. Specifically, the addition of two command module lithium hydroxide canisters to the improvised device significantly reduced the partial pressure of carbon dioxide from slightly over 1 millimeter of mercury down to 1/10th of a millimeter, thereby helping to keep the air breathable (Source 1).\n\nThis approach was critical because the lunar module's original lithium hydroxide canisters were insufficient to handle the increased carbon dioxide levels during the extended mission after the accident. The crew's ingenuity, supported by Mission Control's guidance, enabled the effective removal of carbon dioxide from the lunar module atmosphere.\n\nNo further details about other methods to maintain breathable air are provided in the retrieved context.",
+      "retrieved_sources": [
+        "apollo_13/AS13_PAO_textract_full_text#2842",
+        "apollo_13/AS13_PAO_textract_full_text#956",
+        "apollo_13/AS13_PAO_textract_full_text#957"
+      ],
+      "retrieved_missions": [
+        "apollo_13"
+      ],
+      "scores": {
+        "response_relevancy": 0.8839,
+        "faithfulness": 0.5714,
+        "bleu_score": 0.1572,
+        "rouge_score": 0.2037,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 18.3
+    },
+    {
+      "id": "Q5",
+      "category": "emergency",
+      "mission": "apollo_13",
+      "question": "What role did the lunar module play in getting the Apollo 13 crew home?",
+      "expected": "The Public Affairs Officer explained that, with the crew moving across to the lunar module through the open tunnel, the lunar module would serve as a sort of \"lifeboat\" for the crew. The plan was to return to a free-return trajectory and, near the Moon at pericynthion, use the lunar module's descent propulsion system for the transearth injection burn at about 79 hours.",
+      "answer": "The lunar module played a critical role as a \"lifeboat\" for the Apollo 13 crew after the accident that compromised the command module's oxygen supply and power. Due to the increased load on fuel cell 2 and the dropping pressure in the remaining liquid oxygen tank, the decision was made to use the lunar module's consumables for life support to sustain the crew during their return to Earth. The crew relied on the lunar module's oxygen and power systems to survive the journey back, and efforts were made to carefully manage power and water consumption to maximize their resources (Source 1).\n\nAdditionally, the lunar module's cabin atmosphere was used to help manage carbon dioxide levels. The crew rigged a device combining command module lithium hydroxide scrubber canisters with the lunar module's system to reduce carbon dioxide levels in the lunar module cabin significantly, which was crucial for maintaining breathable air (Source 2).\n\nFurthermore, the lunar module's oxygen supply was available as a backup for entry if necessary, with the crew able to open a tunnel between the modules to use oxygen from the lunar module (Source 3).\n\nIn summary, the lunar module served as an essential life support system and habitat, enabling the Apollo 13 crew to survive and return safely to Earth after the command module was damaged.",
+      "retrieved_sources": [
+        "apollo_13/AS13_PAO_textract_full_text#1297",
+        "apollo_13/AS13_PAO_textract_full_text#2842",
+        "apollo_13/AS13_PAO_textract_full_text#956"
+      ],
+      "retrieved_missions": [
+        "apollo_13"
+      ],
+      "scores": {
+        "response_relevancy": 0.9071,
+        "faithfulness": 0.7333,
+        "bleu_score": 0.1501,
+        "rouge_score": 0.1793,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 31.8
+    },
+    {
+      "id": "Q6",
+      "category": "crew",
+      "mission": "challenger",
+      "question": "Who were the crew members of the Challenger STS-51L mission?",
+      "expected": "The launch commentary lists Commander Francis \"Dick\" Scobee, Pilot Michael Smith, Mission Specialists Judith Resnik, Ellison Onizuka and Ronald McNair, Payload Specialist Greg Jarvis, and teacher and spaceflight participant Christa McAuliffe (the audio transcript spells some names phonetically, e.g. \"Scobie\", \"Resnick\", \"Krista\").",
+      "answer": "The crew members of the Challenger STS-51L mission were:\n\n- Commander Francis \"Dick\" Scobie\n- Pilot Michael J. Smith\n- Mission Specialists Judy Resnick, Ronald McNair, Ellison Onizuka, and Gregory Jarvis\n- Payload Specialist Christa McAuliffe\n\nThis list is confirmed in the memorial remarks honoring the seven crew members and in the preliminary report following the accident (Sources 1 and 2).",
+      "retrieved_sources": [
+        "challenger/109-AAG_STS-51L_Mission_Audio_transcript#277",
+        "challenger/108-AAG_STS-51L_Mission_Audio_transcript#368",
+        "challenger/107-AAG_STS-51L_Mission_Audio_transcript#41"
+      ],
+      "retrieved_missions": [
+        "challenger"
+      ],
+      "scores": {
+        "response_relevancy": 1.0,
+        "faithfulness": 0.8,
+        "bleu_score": 0.2237,
+        "rouge_score": 0.3366,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 18.5
+    },
+    {
+      "id": "Q7",
+      "category": "disaster_analysis",
+      "mission": "challenger",
+      "question": "What did the Challenger launch commentary report in the moments after \"go with throttle up\"?",
+      "expected": "The commentator reported the engines throttling up to 104% and \"Challenger, go with throttle up,\" then at about 1 minute 15 seconds gave velocity 2,900 ft per second and altitude 9 nautical miles. Moments later he said flight controllers were looking very carefully at the situation, then \"Obviously a major malfunction,\" \"We have no downlink,\" and relayed a report from the flight dynamics officer that the vehicle had exploded. The flight director confirmed, recovery forces were being checked with, and contingency procedures were put into effect.",
+      "answer": "The Challenger launch commentary clarified that the call \"go at throttle up\" was often misquoted. It was explained that this call indicated that all systems on the vehicle, including the engines, were looking good to Mission Control Center (MCC) after the event was completed. Importantly, it was not a command for the commander to throttle up. The event referred to was complete and had been completed satisfactorily. Later in the first stage flight, there were other calls, such as \"PC 50,\" which indicated that the Solid Rocket Boosters (SRBs) were nearing the end of their burn (Source 1: Challenger Mission Audio transcript).\n\nThus, the commentary emphasized that \"go at throttle up\" was a status call from MCC confirming system health rather than a throttle command to the crew.",
+      "retrieved_sources": [
+        "challenger/109-AAG_STS-51L_Mission_Audio_transcript#201",
+        "challenger/109-AAG_STS-51L_Mission_Audio_transcript#4",
+        "challenger/108-AAG_STS-51L_Mission_Audio_transcript#388"
+      ],
+      "retrieved_missions": [
+        "challenger"
+      ],
+      "scores": {
+        "response_relevancy": 0.7842,
+        "faithfulness": 1.0,
+        "bleu_score": 0.0682,
+        "rouge_score": 0.1488,
+        "context_precision": 0.0
+      },
+      "warnings": "",
+      "seconds": 17.6
+    },
+    {
+      "id": "Q8",
+      "category": "timeline",
+      "mission": "challenger",
+      "question": "What was the launch window for Challenger mission 51-L, and what milestone flights did it represent?",
+      "expected": "Launch control, holding at T minus 3 hours, said the nominal launch window opened at 9:37 a.m. Eastern and closed at 12:37 p.m. Eastern. Mission 51-L was to be the 10th flight of the orbiter Challenger and the 25th launch of the Space Transportation System, carrying America's first private citizen to fly aboard the shuttle under NASA's spaceflight participant program.",
+      "answer": "The launch window for the Challenger mission 51-L was tentatively planned to open at 10:38 a.m. Eastern and extend until 12:30 p.m. Eastern on the day of the launch (Source 1). \n\nRegarding milestone flights, this mission represented the 25th launch of the Space Shuttle program and the 10th flight of the Orbiter Challenger (Sources 2 and 3). Additionally, it was notable for carrying America's first private citizen to fly aboard the shuttle as part of NASA's spaceflight participation program (Source 3).",
+      "retrieved_sources": [
+        "challenger/108-AAG_STS-51L_Mission_Audio_transcript#36",
+        "challenger/107-AAG_STS-51L_Mission_Audio_transcript#40",
+        "challenger/107-AAG_STS-51L_Mission_Audio_transcript#1"
+      ],
+      "retrieved_missions": [
+        "challenger"
+      ],
+      "scores": {
+        "response_relevancy": 0.9013,
+        "faithfulness": 0.8333,
+        "bleu_score": 0.186,
+        "rouge_score": 0.4903,
+        "context_precision": 0.3333
+      },
+      "warnings": "",
+      "seconds": 15.5
+    }
+  ]
+}
